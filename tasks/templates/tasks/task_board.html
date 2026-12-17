@@ -1,0 +1,121 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#7455e8">
+    <title>My tasks</title>
+    <link rel="stylesheet" href="{% static 'tasks/tasks.css' %}">
+</head>
+<body>
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+    <div class="srit-watermark" aria-hidden="true">SRIT</div>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Taskflow home">
+                <span class="brand-mark" aria-hidden="true">✓</span>
+                <span>taskflow</span>
+            </a>
+            <div class="topbar-actions">
+                <a class="topbar-link" href="{% url 'categories:list' %}">Categories</a>
+                <span class="today-label" id="today-label"></span>
+            </div>
+        </header>
+
+        <section class="hero water-glass" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                <h1 id="page-title">Make room for<br><span>what matters.</span></h1>
+                <p class="hero-description">A little progress each day adds up to big results.</p>
+            </div>
+            <figure class="hero-art water-glass">
+                <span class="spark spark-one" aria-hidden="true">✦</span>
+                <span class="spark spark-two" aria-hidden="true">✳</span>
+                <a class="django-logo-link water-glass" href="https://www.djangoproject.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit the official Django website">
+                    <img class="django-logo" src="https://static.djangoproject.com/img/logos/django-logo-negative.svg" alt="Django">
+                </a>
+                <figcaption class="django-caption">POWERED BY DJANGO</figcaption>
+            </figure>
+        </section>
+
+        <section class="summary-row" aria-label="Task summary">
+            <div class="summary-card summary-total water-glass">
+                <span class="summary-icon icon-total" aria-hidden="true">▤</span>
+                <div><span class="summary-label">Total tasks</span><strong id="total-count">0</strong></div>
+            </div>
+            <div class="summary-card summary-completed water-glass">
+                <span class="summary-icon icon-done" aria-hidden="true">✓</span>
+                <div><span class="summary-label">Completed</span><strong id="completed-count">0</strong></div>
+            </div>
+            <div class="summary-card summary-open water-glass">
+                <span class="summary-icon icon-open" aria-hidden="true">◷</span>
+                <div><span class="summary-label">Still to do</span><strong id="open-count">0</strong></div>
+            </div>
+        </section>
+
+        <section class="task-panel water-glass" aria-labelledby="tasks-heading">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">KEEP YOUR MOMENTUM</p>
+                    <h2 id="tasks-heading">Your tasks <span class="task-count" id="visible-count">0</span></h2>
+                </div>
+                <div class="filters water-glass" role="group" aria-label="Filter tasks">
+                    <button class="filter-button is-active" type="button" data-filter="all"><span>All</span></button>
+                    <button class="filter-button" type="button" data-filter="active"><span>In progress</span></button>
+                    <button class="filter-button" type="button" data-filter="completed"><span>Completed</span></button>
+                </div>
+            </div>
+
+            <form class="new-task-form water-glass" id="new-task-form">
+                <div class="form-main">
+                    <label class="sr-only" for="new-title">Task title</label>
+                    <input id="new-title" name="title" maxlength="200" placeholder="What needs to get done?" required>
+                    <label class="sr-only" for="new-description">Description (optional)</label>
+                    <input id="new-description" name="description" placeholder="Add a few details (optional)">
+                </div>
+                <div class="form-options">
+                    <label class="select-wrap">
+                        <span class="sr-only">Priority</span>
+                        <select name="priority" aria-label="Priority">
+                            <option value="medium">Medium priority</option>
+                            <option value="high">High priority</option>
+                            <option value="low">Low priority</option>
+                        </select>
+                    </label>
+                    <label class="date-wrap">
+                        <span class="sr-only">Due date</span>
+                        <input type="date" name="due_date" aria-label="Due date">
+                    </label>
+                    <button class="primary-button" type="submit">
+                        <span class="button-plus" aria-hidden="true">+</span>
+                        <span>Create task</span>
+                    </button>
+                </div>
+            </form>
+
+            <form class="category-create-form water-glass" id="new-category-form">
+                <label for="new-category-name">Add a category</label>
+                <div class="category-create-controls">
+                    <input id="new-category-name" name="name" maxlength="100" placeholder="e.g. Work or Personal" required>
+                    <button class="primary-button" type="submit">
+                        <span class="button-plus" aria-hidden="true">+</span>
+                        <span>Create category</span>
+                    </button>
+                </div>
+                <p class="category-message" id="category-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="status-message water-glass" id="status-message" role="status" aria-live="polite"></p>
+            <div class="task-list" id="task-list" aria-live="polite"></div>
+            <div class="empty-state water-glass" id="empty-state" hidden>
+                <span class="empty-illustration" aria-hidden="true">✦</span>
+                <h3 id="empty-title">Your next win starts here</h3>
+                <p id="empty-description">Add a task above and turn your plans into progress.</p>
+            </div>
+        </section>
+        <footer class="footer-note">Small steps. Great things. <span aria-hidden="true">✦</span></footer>
+    </main>
+    <script src="{% static 'tasks/tasks.js' %}" defer></script>
+</body>
+</html>

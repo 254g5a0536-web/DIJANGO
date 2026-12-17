@@ -1,0 +1,88 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#7455e8">
+    <title>{{ category.name }} | Taskflow</title>
+    <link rel="stylesheet" href="{% static 'tasks/tasks.css' %}">
+</head>
+<body>
+    <div class="srit-watermark" aria-hidden="true">SRIT</div>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="{% url 'task_board' %}" aria-label="Taskflow home">
+                <span class="brand-mark" aria-hidden="true">✓</span>
+                <span>taskflow</span>
+            </a>
+            <a class="topbar-link" href="{% url 'categories:list' %}">All categories</a>
+        </header>
+
+        <section class="hero category-hero water-glass" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <p class="eyebrow">A LITTLE MORE FOCUS</p>
+                <h1 id="page-title">{{ category.name }}</h1>
+                <p class="hero-description">Tasks collected in this category.</p>
+            </div>
+        </section>
+
+        <section class="summary-row" aria-label="Category task summary">
+            <div class="summary-card summary-total water-glass">
+                <span class="summary-icon icon-total" aria-hidden="true">▤</span>
+                <div><span class="summary-label">Total tasks</span><strong>{{ total_count }}</strong></div>
+            </div>
+            <div class="summary-card summary-completed water-glass">
+                <span class="summary-icon icon-done" aria-hidden="true">✓</span>
+                <div><span class="summary-label">Completed</span><strong>{{ completed_count }}</strong></div>
+            </div>
+            <div class="summary-card summary-open water-glass">
+                <span class="summary-icon icon-open" aria-hidden="true">◷</span>
+                <div><span class="summary-label">Still to do</span><strong>{{ open_count }}</strong></div>
+            </div>
+        </section>
+
+        <section class="task-panel water-glass" aria-labelledby="tasks-heading">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">YOUR CATEGORY, YOUR MOMENTUM</p>
+                    <h2 id="tasks-heading">Tasks <span class="task-count">{{ total_count }}</span></h2>
+                </div>
+                <a class="topbar-link" href="{% url 'task_board' %}">Manage tasks</a>
+            </div>
+
+            <div class="task-list">
+                {% for task in tasks %}
+                    <article class="task-card water-glass{% if task.completed %} is-completed{% endif %}">
+                        <div class="task-topline">
+                            <div>
+                                <h3 class="task-title">{{ task.title }}</h3>
+                                {% if task.description %}
+                                    <p class="task-description">{{ task.description }}</p>
+                                {% endif %}
+                            </div>
+                            <span class="task-status{% if task.completed %} task-status-done{% endif %}">
+                                {% if task.completed %}Completed{% else %}In progress{% endif %}
+                            </span>
+                        </div>
+                        <div class="task-meta">
+                            <span class="priority priority-{{ task.priority }}">{{ task.get_priority_display }} priority</span>
+                            {% if task.due_date %}
+                                <span class="due-date">Due · {{ task.due_date|date:"M j, Y" }}</span>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% empty %}
+                    <div class="empty-state water-glass">
+                        <span class="empty-illustration" aria-hidden="true">✦</span>
+                        <h3>Nothing here just yet</h3>
+                        <p>Tasks assigned to {{ category.name }} will show up here.</p>
+                        <a class="topbar-link" href="{% url 'task_board' %}">Go to your tasks</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+        <footer class="footer-note">Small steps. Great things. <span aria-hidden="true">✦</span></footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#7455e8">
+    <title>Categories | Taskflow</title>
+    <link rel="stylesheet" href="{% static 'tasks/tasks.css' %}">
+</head>
+<body>
+    <div class="srit-watermark" aria-hidden="true">SRIT</div>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="{% url 'task_board' %}" aria-label="Taskflow home">
+                <span class="brand-mark" aria-hidden="true">✓</span>
+                <span>taskflow</span>
+            </a>
+            <a class="topbar-link" href="{% url 'task_board' %}">Back to tasks</a>
+        </header>
+
+        <section class="hero category-hero water-glass" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <p class="eyebrow">KEEP THINGS ORGANIZED</p>
+                <h1 id="page-title">Your <span>categories.</span></h1>
+                <p class="hero-description">Group your tasks around the things that matter.</p>
+            </div>
+        </section>
+
+        <section class="task-panel category-panel water-glass" aria-labelledby="categories-heading">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">MAKE A LITTLE SPACE</p>
+                    <h2 id="categories-heading">Categories <span class="task-count">{{ categories|length }}</span></h2>
+                </div>
+            </div>
+
+            {% for message in messages %}
+                <p class="category-message category-message-{{ message.tags }}" role="status">{{ message }}</p>
+            {% endfor %}
+
+            <form class="category-create-form water-glass" method="post">
+                {% csrf_token %}
+                <label for="category-name">Category name</label>
+                <div class="category-create-controls">
+                    <input id="category-name" name="name" maxlength="100" placeholder="e.g. Work, Personal, Ideas" required>
+                    <button class="primary-button" type="submit">
+                        <span class="button-plus" aria-hidden="true">+</span>
+                        <span>Add category</span>
+                    </button>
+                </div>
+            </form>
+
+            <div class="task-list category-list">
+                {% for category in categories %}
+                    <a class="task-card category-card water-glass" href="{% url 'categories:detail' category.id %}">
+                        <span class="category-card-mark" aria-hidden="true">◆</span>
+                        <span class="category-card-copy">
+                            <span class="task-title">{{ category.name }}</span>
+                            <span class="category-slug">{{ category.slug }}</span>
+                        </span>
+                        <span class="task-count">{{ category.task_count }}</span>
+                    </a>
+                {% empty %}
+                    <div class="empty-state water-glass">
+                        <span class="empty-illustration" aria-hidden="true">✦</span>
+                        <h3>No categories yet</h3>
+                        <p>Create one above to start organizing your tasks.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+        <footer class="footer-note">A place for every plan. <span aria-hidden="true">✦</span></footer>
+    </main>
+</body>
+</html>
